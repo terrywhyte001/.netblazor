@@ -1,0 +1,88 @@
+@using Microsoft.AspNetCore.Components.Routing
+@inherits LayoutComponentBase
+
+<header>
+    <nav class="navbar">
+        <div class="container">
+            <h1>🍕 Pizza Delivery Co.</h1>
+            <div class="nav-links">
+                <NavLink href="/" Match="NavLinkMatch.All">Home</NavLink>
+                <NavLink href="pizzas" Match="NavLinkMatch.Prefix">Menu</NavLink>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <div class="container">
+        @Body
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2026 Pizza Delivery Co. All rights reserved.</p>
+</footer>
+
+<style>
+    :global(body) {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f5f5f5;
+    }
+
+    header {
+        background-color: #333;
+        color: white;
+        padding: 20px 0;
+        margin-bottom: 20px;
+    }
+
+    .navbar {
+        background-color: #333;
+    }
+
+    .navbar h1 {
+        margin: 0;
+        display: inline-block;
+    }
+
+    .nav-links {
+        display: inline-block;
+        margin-left: 50px;
+    }
+
+    .nav-links a {
+        color: white;
+        text-decoration: none;
+        margin-right: 20px;
+        padding: 5px 10px;
+        border-radius: 3px;
+    }
+
+    .nav-links a:hover {
+        background-color: #555;
+    }
+
+    .nav-links a.active {
+        background-color: #007bff;
+    }
+
+    main {
+        min-height: calc(100vh - 200px);
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    footer {
+        background-color: #333;
+        color: white;
+        text-align: center;
+        padding: 20px;
+        margin-top: 20px;
+    }
+</style>

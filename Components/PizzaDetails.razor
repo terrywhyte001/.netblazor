@@ -1,0 +1,49 @@
+@page "/pizzas/{pizzaname}"
+@page "/toppings/{toppingname}"
+@using Microsoft.AspNetCore.WebUtilities
+@inject NavigationManager NavManager
+
+<h1>Pizza Details</h1>
+
+@if (!string.IsNullOrEmpty(PizzaName))
+{
+    <p>I want to order a: <strong>@PizzaName</strong></p>
+}
+
+@if (!string.IsNullOrEmpty(ToppingName))
+{
+    <p>I want to add this topping: <strong>@ToppingName</strong></p>
+}
+
+@if (!string.IsNullOrEmpty(ExtraTopping))
+{
+    <p>Extra topping requested: <strong>@ExtraTopping</strong></p>
+}
+
+<button class="btn btn-primary" @onclick="NavigateToPizzaMenu">
+    Back to Menu
+</button>
+
+@code {
+    [Parameter]
+    public string PizzaName { get; set; }
+
+    [Parameter]
+    public string ToppingName { get; set; }
+
+    private string ExtraTopping { get; set; }
+
+    protected override void OnInitialized()
+    {
+        var uri = NavManager.ToAbsoluteUri(NavManager.Uri);
+        if (QueryHelpers.ParseQuery(uri.Query).TryGetValue("extratopping", out var extraTopping))
+        {
+            ExtraTopping = System.Convert.ToString(extraTopping);
+        }
+    }
+
+    private void NavigateToPizzaMenu()
+    {
+        NavManager.NavigateTo("pizzas");
+    }
+}

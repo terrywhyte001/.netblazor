@@ -1,0 +1,71 @@
+@page "/pizzas"
+@inject NavigationManager NavManager
+
+<h1>Pizza Menu</h1>
+
+<div class="pizza-list">
+    <div class="pizza-item">
+        <h3>Margherita</h3>
+        <p>Classic pizza with tomato and mozzarella</p>
+        <NavLink href="pizzas/margherita" Match="NavLinkMatch.All">View Details</NavLink>
+        <NavLink href="pizzas/margherita?extratopping=pineapple" Match="NavLinkMatch.All">With Pineapple</NavLink>
+    </div>
+
+    <div class="pizza-item">
+        <h3>Formaggio</h3>
+        <p>Four cheese pizza</p>
+        <NavLink href="pizzas/formaggio" Match="NavLinkMatch.All">View Details</NavLink>
+    </div>
+</div>
+
+<h2>Custom Toppings</h2>
+
+<div class="topping-list">
+    <div class="topping-item">
+        <h3>Pineapple</h3>
+        <NavLink href="toppings/pineapple" Match="NavLinkMatch.All">Learn More</NavLink>
+    </div>
+
+    <div class="topping-item">
+        <h3>Pepperoni</h3>
+        <NavLink href="toppings/pepperoni" Match="NavLinkMatch.All">Learn More</NavLink>
+    </div>
+</div>
+
+<style>
+    .pizza-list, .topping-list {
+        display: flex;
+        gap: 20px;
+        margin: 20px 0;
+        flex-wrap: wrap;
+    }
+
+    .pizza-item, .topping-item {
+        border: 1px solid #ddd;
+        padding: 15px;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+    }
+
+    .pizza-item h3, .topping-item h3 {
+        margin-top: 0;
+    }
+
+    a {
+        display: inline-block;
+        margin-right: 10px;
+        padding: 5px 10px;
+        background-color: #007bff;
+        color: white;
+        text-decoration: none;
+        border-radius: 3px;
+    }
+
+    a:hover {
+        background-color: #0056b3;
+    }
+
+    a.active {
+        background-color: #28a745;
+    }
+</style>
